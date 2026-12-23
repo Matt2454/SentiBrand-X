@@ -54,10 +54,10 @@ async function testSearchEdgeCases() {
         console.log(`   ❌ HTTP Error: ${response.status}`);
       }
     } catch (error) {
-      if (error.name === 'AbortError') {
+      if (error instanceof Error && error.name === 'AbortError') {
         console.log(`   ⏰ Timeout after 10 seconds`);
       } else {
-        console.log(`   ❌ Error: ${error.message}`);
+        console.log(`   ❌ Error: ${error instanceof Error ? error.message : String(error)}`);
       }
     }
   }
