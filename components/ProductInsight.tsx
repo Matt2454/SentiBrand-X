@@ -111,7 +111,8 @@ export default function ProductInsight({ brandName, productName }: { brandName: 
     } catch (err) {
       console.error('Error fetching product insights:', err);
       console.error('Error details:', JSON.stringify(err, null, 2));
-      setError(`Failed to load product insights: ${err?.message || 'Unknown error'}`);
+      const message = err && typeof err === 'object' && 'message' in err && typeof err.message === 'string' ? err.message : 'Unknown error';
+      setError(`Failed to load product insights: ${message}`);
     } finally {
       setLoading(false);
     }
